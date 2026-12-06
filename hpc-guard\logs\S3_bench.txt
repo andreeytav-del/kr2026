@@ -1,0 +1,14 @@
+ Container hpc-guard-agent-1 Running 
+Attaching to bench-1
+ Container hpc-guard-bench-1 Starting 
+ Container hpc-guard-bench-1 Started 
+bench-1  | bench: старт, режим=burst длительность=150 с pace=2000 Гц размер=1024 Б max_pending=80
+bench-1  | bench: фаза 1/3 - ровный поток
+bench-1  | bench: фаза 2/3 - перегрузка
+bench-1  | bench: фаза 3/3 - ровный поток
+bench-1  | rank 2: 1645737 сообщений за 150.2 с, 10957 msg/s
+bench-1  | rank 1: 1650530 сообщений за 150.2 с, 10989 msg/s
+bench-1  | rank 3: 1665889 сообщений за 150.2 с, 11091 msg/s
+bench-1  | rank 0: 1655979 сообщений за 150.2 с, 11025 msg/s
+
+[Kbench-1 exited with code 0
