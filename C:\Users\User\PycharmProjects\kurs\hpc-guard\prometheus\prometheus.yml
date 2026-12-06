@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 2s
+  evaluation_interval: 2s
+
+scrape_configs:
+  - job_name: mpi-agent
+    static_configs:
+      - targets: ["agent:8080"]
