@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mpi-job-4417
+  labels:
+    app: mpi-job
+    job-id: "4417"
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "8080"
+spec:
+  containers:
+    - name: mpi-app
+      image: registry.local/mpi-bench:1.4
+      command: ["mpirun", "-n", "64", "/opt/app/bench"]
+      volumeMounts:
+        - name: policy
+          mountPath: /run/mpi-policy
+      resources:
+        requests:
+          cpu: "8"
+          memory: "32Gi"
+    - name: mpi-agent
+      image: registry.local/mpi-agent:1.4
+      ports:
+        - containerPort: 8080
+      volumeMounts:
+        - name: policy
+          mountPath: /run/mpi-policy
+      readinessProbe:
+        httpGet:
+          path: /healthz
+          port: 8080
+        periodSeconds: 5
+      livenessProbe:
+        httpGet:
+          path: /healthz
+          port: 8080
+        periodSeconds: 15
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"
+        limits:
+          cpu: "500m"
+          memory: "256Mi"
+  volumes:
+    - name: policy
+      emptyDir:
+        medium: Memory
+        sizeLimit: 1Mi
