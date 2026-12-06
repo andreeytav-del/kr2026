@@ -1,0 +1,56 @@
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: mpi-agent/Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - policy:/run/mpi-policy
+    environment:
+      POLICY_FILE: /run/mpi-policy/limit
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom-data:/prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+
+  controller:
+    build:
+      context: .
+      dockerfile: controller/Dockerfile
+    environment:
+      PROM_URL: http://prometheus:9090
+      AGENT_URLS: http://agent:8080
+      EVAL_INTERVAL_S: "5"
+      APPLY_TIMEOUT_S: "2"
+    depends_on:
+      - agent
+      - prometheus
+
+  bench:
+    build:
+      context: .
+      dockerfile: mpi_probe/Dockerfile
+    shm_size: 1gb
+    volumes:
+      - policy:/run/mpi-policy
+    environment:
+      BENCH_MODE: ${BENCH_MODE:-normal}
+      DURATION_S: ${DURATION_S:-150}
+      PACE_HZ: ${PACE_HZ:-2000}
+      MSG_BYTES: ${MSG_BYTES:-1024}
+      MAX_PENDING: ${MAX_PENDING:-80}
+      AGENT_SAMPLES_URL: http://agent:8080/samples
+      POLICY_FILE: /run/mpi-policy/limit
+    depends_on:
+      - agent
+
+volumes:
+  policy:
+  prom-data:
