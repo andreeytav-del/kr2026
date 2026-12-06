@@ -1,0 +1,21 @@
+# TYPE mpi_msg_rate gauge
+# TYPE mpi_call_duration_ms gauge
+# TYPE mpi_pending_sends gauge
+# TYPE mpi_throttle_delay_seconds gauge
+# TYPE mpi_applied_rate_limit gauge
+mpi_msg_rate{rank="0"} 1984.115945394569
+mpi_call_duration_ms{rank="0"} 0.03565699989849236
+mpi_pending_sends{rank="0"} 0
+mpi_throttle_delay_seconds{rank="0"} 0.0
+mpi_msg_rate{rank="1"} 1981.8701141793176
+mpi_call_duration_ms{rank="1"} 0.0350479995177011
+mpi_pending_sends{rank="1"} 0
+mpi_throttle_delay_seconds{rank="1"} 0.0
+mpi_msg_rate{rank="2"} 1983.6916351344844
+mpi_call_duration_ms{rank="2"} 0.3715129996635369
+mpi_pending_sends{rank="2"} 0
+mpi_throttle_delay_seconds{rank="2"} 0.0
+mpi_msg_rate{rank="3"} 1984.208267170184
+mpi_call_duration_ms{rank="3"} 0.04192500000499422
+mpi_pending_sends{rank="3"} 0
+mpi_throttle_delay_seconds{rank="3"} 0.0
