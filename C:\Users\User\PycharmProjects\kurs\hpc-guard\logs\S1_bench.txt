@@ -1,0 +1,38 @@
+ Container hpc-guard-agent-1 Running 
+Attaching to bench-1
+ Container hpc-guard-bench-1 Starting 
+ Container hpc-guard-bench-1 Started 
+bench-1  | bench: старт, режим=normal длительность=150 с pace=2000 Гц размер=1024 Б max_pending=80
+bench-1  | bench: единственная фаза - ровный поток
+bench-1  | [d050b82764a7:00011] *** Process received signal ***
+bench-1  | [d050b82764a7:00011] Signal: Segmentation fault (11)
+bench-1  | [d050b82764a7:00011] Signal code: Address not mapped (1)
+bench-1  | [d050b82764a7:00011] Failing at address: 0xa0
+bench-1  | [d050b82764a7:00011] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x3c050)[0x749cb5dd1050]
+bench-1  | [d050b82764a7:00011] [ 1] /usr/local/bin/../lib/libpython3.11.so.1.0(PyBuffer_Release+0x15)[0x749cb617b7d5]
+bench-1  | [d050b82764a7:00011] [ 2] /usr/local/lib/python3.11/site-packages/mpi4py/MPI.cpython-311-x86_64-linux-gnu.so(+0x91199)[0x749cb584f199]
+bench-1  | [d050b82764a7:00011] [ 3] /usr/local/lib/python3.11/site-packages/mpi4py/MPI.cpython-311-x86_64-linux-gnu.so(+0x8c9fd)[0x749cb584a9fd]
+bench-1  | [d050b82764a7:00011] [ 4] /usr/local/lib/python3.11/site-packages/mpi4py/MPI.cpython-311-x86_64-linux-gnu.so(+0x996a5)[0x749cb58576a5]
+bench-1  | [d050b82764a7:00011] [ 5] /usr/local/bin/../lib/libpython3.11.so.1.0(_PyEval_EvalFrameDefault+0x65af)[0x749cb613fa0f]
+bench-1  | [d050b82764a7:00011] [ 6] /usr/local/bin/../lib/libpython3.11.so.1.0(+0x1bacba)[0x749cb6135cba]
+bench-1  | [d050b82764a7:00011] [ 7] /usr/local/bin/../lib/libpython3.11.so.1.0(PyEval_EvalCode+0xa8)[0x749cb61bfb18]
+bench-1  | [d050b82764a7:00011] [ 8] /usr/local/bin/../lib/libpython3.11.so.1.0(+0x2627b3)[0x749cb61dd7b3]
+bench-1  | [d050b82764a7:00011] [ 9] /usr/local/bin/../lib/libpython3.11.so.1.0(+0x25ebca)[0x749cb61d9bca]
+bench-1  | [d050b82764a7:00011] [10] /usr/local/bin/../lib/libpython3.11.so.1.0(+0x274412)[0x749cb61ef412]
+bench-1  | [d050b82764a7:00011] [11] /usr/local/bin/../lib/libpython3.11.so.1.0(_PyRun_SimpleFileObject+0x1a5)[0x749cb61eecf5]
+bench-1  | [d050b82764a7:00011] [12] /usr/local/bin/../lib/libpython3.11.so.1.0(_PyRun_AnyFileObject+0x44)[0x749cb61eeaa4]
+bench-1  | [d050b82764a7:00011] [13] /usr/local/bin/../lib/libpython3.11.so.1.0(Py_RunMain+0x371)[0x749cb61e8a11]
+bench-1  | [d050b82764a7:00011] [14] /usr/local/bin/../lib/libpython3.11.so.1.0(Py_BytesMain+0x37)[0x749cb61afc77]
+bench-1  | [d050b82764a7:00011] [15] /lib/x86_64-linux-gnu/libc.so.6(+0x2724a)[0x749cb5dbc24a]
+bench-1  | [d050b82764a7:00011] [16] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x85)[0x749cb5dbc305]
+bench-1  | [d050b82764a7:00011] [17] python(_start+0x21)[0x584949dd9071]
+bench-1  | [d050b82764a7:00011] *** End of error message ***
+bench-1  | --------------------------------------------------------------------------
+bench-1  | Primary job  terminated normally, but 1 process returned
+bench-1  | a non-zero exit code. Per user-direction, the job has been aborted.
+bench-1  | --------------------------------------------------------------------------
+bench-1  | --------------------------------------------------------------------------
+bench-1  | mpiexec noticed that process rank 1 with PID 0 on node d050b82764a7 exited on signal 11 (Segmentation fault).
+bench-1  | --------------------------------------------------------------------------
+
+[Kbench-1 exited with code 139
