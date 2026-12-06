@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: policy-controller
+  namespace: hpc-security
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: policy-controller }
+  template:
+    metadata:
+      labels: { app: policy-controller }
+    spec:
+      serviceAccountName: policy-controller
+      containers:
+        - name: controller
+          image: hpc-guard/controller:1.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PROM_URL
+              value: "http://prometheus.hpc-security.svc:9090"
+            - name: EVAL_INTERVAL_S
+              value: "5"
+            - name: APPLY_TIMEOUT_S
+              value: "2"
+            - name: AGENT_URLS
+              value: "http://mpi-job-4417.hpc-security.svc:8080"
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 15
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits:   { cpu: "250m", memory: "256Mi" }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: policy-controller
+  namespace: hpc-security
+spec:
+  selector: { app: policy-controller }
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
