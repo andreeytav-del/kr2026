@@ -1,0 +1,6 @@
+controller-1  | INFO:     Started server process [1]
+controller-1  | INFO:     Waiting for application startup.
+controller-1  | 2026-11-18 19:11:13,084 INFO controller контроллер запущен: prom=http://prometheus:9090 агенты=['http://agent:8080']
+controller-1  | INFO:     Application startup complete.
+controller-1  | INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+controller-1  | 2026-11-18 19:12:08,198 INFO controller базовая линия: rate=1397.4 msg/s duration=1.26 ms (6 окон)
