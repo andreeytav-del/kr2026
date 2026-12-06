@@ -1,0 +1,14 @@
+ Container hpc-guard-agent-1 Running 
+ Container hpc-guard-bench-1 Creating 
+ Container hpc-guard-bench-1 Created 
+Attaching to bench-1
+ Container hpc-guard-bench-1 Starting 
+ Container hpc-guard-bench-1 Started 
+bench-1  | bench: старт, режим=normal длительность=150 с pace=0 Гц размер=4096 Б max_pending=80
+bench-1  | bench: единственная фаза - ровный поток
+bench-1  | rank 2: 205305 сообщений за 150.2 с, 1367 msg/s
+bench-1  | rank 0: 205305 сообщений за 150.2 с, 1367 msg/s
+bench-1  | rank 1: 205305 сообщений за 150.2 с, 1367 msg/s
+bench-1  | rank 3: 205306 сообщений за 150.2 с, 1367 msg/s
+
+
